@@ -1,0 +1,23 @@
+{
+  "modelo": "efficientnetb0",
+  "clases": [
+    "calculadora",
+    "engrampadora",
+    "libro_1",
+    "libro_2",
+    "perforadora"
+  ],
+  "umbral": 0.97,
+  "exportacion": {
+    "float32": {
+      "MB": 16.110785,
+      "ms_cpu": 19.204949000140914,
+      "exactitud": 0.9038461538461539
+    },
+    "int8": {
+      "MB": 4.621,
+      "ms_cpu": 49.1835479999736,
+      "exactitud": 0.7307692307692307
+    }
+  }
+}
