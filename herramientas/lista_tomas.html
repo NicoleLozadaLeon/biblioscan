@@ -1,0 +1,401 @@
+<title>Lista de tomas Biblioteca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: una columna de herramienta para una mano; la toma actual arriba, la barra de acción fija abajo. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --ink: #18211d;
+  --muted: #5b6862;
+  --line: #d6dfda;
+  --accent: #1d6b57;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcece6;
+  --warn: #a35d00;
+  --warn-soft: #fbecd5;
+  --done: #2f7d4a;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #1a2320; --ink: #e6eeea; --muted: #9aa9a2; --line: #2c3934;
+    --accent: #5cc4a4; --accent-ink: #0d1a16; --accent-soft: #1e3a31;
+    --warn: #f0b35c; --warn-soft: #3a2a12; --done: #6fcf8e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #1a2320; --ink: #e6eeea; --muted: #9aa9a2; --line: #2c3934;
+  --accent: #5cc4a4; --accent-ink: #0d1a16; --accent-soft: #1e3a31;
+  --warn: #f0b35c; --warn-soft: #3a2a12; --done: #6fcf8e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 560px; margin: 0 auto; padding-block: 16px 120px; display: flex; flex-direction: column; gap: 18px; }
+h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.05rem; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 0.9rem var(--font-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip .n { opacity: 0.75; margin-left: 4px; font-size: 0.8rem; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-size: 0.82rem; word-break: break-all; }
+.section { display: flex; flex-direction: column; gap: 10px; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.88rem; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; }
+
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.shot-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.shot-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.shot-num small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+.shot-body { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+.shot-text { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.instr { font-size: 1.05rem; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.78rem; background: var(--accent-soft); color: var(--ink); padding: 3px 8px; border-radius: 6px; }
+.frame svg { width: 96px; height: 128px; display: block; }
+.banner { background: var(--warn-soft); color: var(--ink); border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
+.banner b { color: var(--warn); }
+.complete { background: var(--accent-soft); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.list li + li { border-top: 1px solid var(--line); }
+.list button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 28px 30px 1fr; gap: 8px; align-items: center; padding: 9px 12px; cursor: pointer; font-size: 0.88rem; }
+.list button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.list .num { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.list .box { width: 20px; height: 20px; border: 2px solid var(--line); border-radius: 5px; display: grid; place-items: center; font-size: 13px; color: var(--accent-ink); }
+.list li.hecha .box { background: var(--done); border-color: var(--done); }
+.list li.hecha .txt { color: var(--muted); text-decoration: line-through; }
+.list li.actual { background: var(--accent-soft); }
+.list li.blk { background: var(--bg); padding: 6px 12px; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+.grid { overflow-x: auto; }
+.grid table { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.grid th, .grid td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+.grid th:first-child, .grid td:first-child { text-align: left; }
+.grid td.ok { color: var(--done); font-weight: 600; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+details[open] { display: flex; flex-direction: column; gap: 10px; }
+summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; }
+.checks { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.checks input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); flex: none; }
+.fields { display: flex; flex-direction: column; gap: 8px; }
+.fields label { display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; color: var(--muted); }
+.fields input { font: 1rem var(--font-body); padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.btn { font: 600 0.95rem var(--font-body); border-radius: 10px; padding: 11px 16px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.note { font-size: 0.82rem; color: var(--muted); }
+textarea.csv { width: 100%; min-height: 110px; font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); padding: 8px; }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+  padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2.2fr; gap: 10px; }
+.bar .btn { padding: 15px 12px; font-size: 1rem; }
+.bar .btn:disabled { opacity: 0.45; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .shot { transition: border-color 0.2s; } }
+</style>
+
+<main>
+  <header class="section">
+    <h1>Lista de tomas</h1>
+    <p class="note">Toma cada foto con la cámara del iPhone y luego toca <b>Ya la tomé</b>. Si una foto sale mal, bórrala de la galería en ese momento y repítela: el script asigna las etiquetas por el orden de las fotos.</p>
+  </header>
+
+  <section class="section" aria-labelledby="t-sesion">
+    <div class="label" id="t-sesion">Sesión</div>
+    <div class="row" id="sesiones"></div>
+    <dl class="meta" id="sesion-meta"></dl>
+  </section>
+
+  <section class="section" aria-labelledby="t-prod" id="sec-productos">
+    <div class="label" id="t-prod">Producto</div>
+    <div class="row" id="productos"></div>
+    <div class="note">Carpeta en la PC: <span class="mono" id="carpeta"></span></div>
+  </section>
+
+  <section id="zona-toma" class="section" aria-live="polite"></section>
+
+  <section class="section" id="sec-lista" aria-labelledby="t-lista">
+    <h2 id="t-lista">Las 20 tomas</h2>
+    <p class="note">Toca una toma para marcarla o desmarcarla.</p>
+    <ul class="list" id="lista"></ul>
+  </section>
+
+  <section class="section" aria-labelledby="t-avance">
+    <h2 id="t-avance">Avance general</h2>
+    <div class="grid"><table id="avance"></table></div>
+  </section>
+
+  <details id="d-ajustes">
+    <summary>Antes de empezar: ajustes del iPhone</summary>
+    <ul class="checks" id="checks"></ul>
+  </details>
+
+  <details id="d-editar">
+    <summary>Editar productos y sesiones</summary>
+    <div class="fields" id="f-productos"></div>
+    <div class="label">Sesión seleccionada</div>
+    <div class="fields" id="f-sesion"></div>
+    <p class="note">Cuando termines, copia este texto en <span class="mono">sesiones.csv</span> para que coincida con lo que fotografiaste.</p>
+    <textarea class="csv" id="csv" readonly aria-label="Contenido de sesiones.csv"></textarea>
+    <div class="row"><button class="btn" id="copiar" type="button">Copiar sesiones.csv</button><span class="note" id="copiado" role="status"></span></div>
+  </details>
+</main>
+
+<div class="bar">
+  <div class="bar-inner">
+    <button class="btn" id="deshacer" type="button">Deshacer</button>
+    <button class="btn primary" id="tomada" type="button">Ya la tomé</button>
+  </div>
+</div>
+
+<script>
+const PLAN = [
+  ["01","A","frente","cerca","de_pie","","Frente; el producto llena casi toda la pantalla"],
+  ["02","A","frente","media","de_pie","","Frente; el producto ocupa la mitad de la pantalla"],
+  ["03","A","frente","lejos","de_pie","","Frente; el producto ocupa un cuarto de la pantalla"],
+  ["04","A","tres_cuartos_izq","media","de_pie","","Girado 45 grados mostrando el lado izquierdo"],
+  ["05","A","tres_cuartos_der","media","de_pie","","Girado 45 grados mostrando el lado derecho"],
+  ["06","A","lateral","media","de_pie","","De costado (90 grados)"],
+  ["07","A","posterior","media","de_pie","","Parte de atrás del producto"],
+  ["08","A","desde_arriba","media","de_pie","","Cámara un poco por encima mirando hacia abajo"],
+  ["09","A","desde_abajo","cerca","de_pie","","Cámara un poco por debajo mirando hacia arriba"],
+  ["10","A","frente","media","acostado","","Producto acostado sobre la superficie"],
+  ["11","B","frente","cerca","en_mano","","En la mano; frente y de cerca"],
+  ["12","B","tres_cuartos_izq","cerca","en_mano","","En la mano; girado mostrando el lado izquierdo"],
+  ["13","B","tres_cuartos_der","lejos","en_mano","","En la mano con el brazo estirado; lado derecho"],
+  ["14","B","lateral","cerca","en_mano","","En la mano; de costado"],
+  ["15","B","posterior","lejos","en_mano","","En la mano; parte de atrás y lejos"],
+  ["16","B","frente","media","inclinado","","Producto inclinado unos 30 grados"],
+  ["17","B","desde_arriba","lejos","acostado","","Acostado; foto desde arriba y lejos"],
+  ["18","B","frente","media","oclusion","","Los dedos tapan cerca de un cuarto del producto"],
+  ["19","B","tres_cuartos_der","cerca","oclusion","","Otro objeto tapa parte del producto"],
+  ["20","B","frente","media","en_mano","sombra_o_contraluz","En la mano; con sombra encima o la luz detrás"]
+].map(([toma,bloque,angulo,distancia,posicion,luz,instr]) => ({toma,bloque,angulo,distancia,posicion,luz,instr}));
+
+const SESIONES_BASE = [
+  {id:"S1", uso:"trainval", lugar:"biblioteca", luz:"luz_biblioteca", fondo_A:"mesa_biblioteca", fondo_B:"mano_biblioteca"},
+  {id:"S2", uso:"trainval", lugar:"casa", luz:"calida_noche", fondo_A:"mesa_madera", fondo_B:"pared_lisa"},
+  {id:"S3", uso:"trainval", lugar:"exterior", luz:"natural_dia", fondo_A:"banco_exterior", fondo_B:"fondos_variados"},
+  {id:"S4", uso:"test", lugar:"aula", luz:"mixta", fondo_A:"mesa_aula", fondo_B:"mano_aula"},
+  {id:"D1", uso:"desconocidos", lugar:"varios", luz:"variada", fondo_A:"variado", fondo_B:"variado"}
+];
+const USO_TXT = {trainval:"entrenamiento y validación", test:"solo prueba", desconocidos:"desconocidos (umbral y rechazo)"};
+const NOTA_SESION = {
+  S4: "Sesión de prueba: otro día, otro lugar y, si puedes, otro teléfono. Ninguna de estas fotos se usa para entrenar.",
+  D1: "Fotografía otros libros de la biblioteca que NO son tus libros A y B, y otros objetos (otras lámparas, una engrampadora, un celular, cuadernos). No siguen el plan de 20 tomas."
+};
+const META_DESC = 150;
+const AJUSTES = [
+  "Cámara > Formatos > Más compatible (fotos en JPEG)",
+  "Live Photos desactivado y flash apagado",
+  "Lente 1x (no 0.5x), sin modo Retrato ni zoom digital",
+  "Cuadrícula activada (Ajustes > Cámara > Cuadrícula)",
+  "Lente de la cámara limpia",
+  "Mantén presionado sobre el producto para fijar enfoque y exposición",
+  "Sin personas en el encuadre; permiso de la biblioteca pedido"
+];
+const ETQ = {frente:"Frente", tres_cuartos_izq:"3/4 izquierda", tres_cuartos_der:"3/4 derecha", lateral:"Lateral", posterior:"Atrás",
+  desde_arriba:"Desde arriba", desde_abajo:"Desde abajo", cerca:"Cerca", media:"Media", lejos:"Lejos", de_pie:"De pie",
+  acostado:"Acostado", en_mano:"En la mano", inclinado:"Inclinado", oclusion:"Tapado en parte", sombra_o_contraluz:"Sombra o contraluz"};
+const OCUPA = {cerca:0.75, media:0.45, lejos:0.25};
+
+const KEY = "lista-tomas-biblioteca-v1";
+function cargar() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const base = {
+    productos: ["Libro A","Libro B","Lámpara","Calculadora","Perforadora"],
+    sesion: "S1", prod: 0, hechas: {}, desc: {}, checks: {},
+    sesiones: Object.fromEntries(SESIONES_BASE.map(x => [x.id, {...x}]))
+  };
+  if (!s) return base;
+  return {...base, ...s, sesiones: {...base.sesiones, ...(s.sesiones || {})}};
+}
+let st = cargar();
+function guardar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function corto(t) {
+  const s = Array.from(String(t).toLowerCase()).map(c => /[\p{L}\p{N}]/u.test(c) ? c : "_").join("");
+  return s.split("_").filter(Boolean).join("_") || "x";
+}
+const esDesc = () => st.sesion === "D1";
+const clave = (ses, p) => ses + "|" + p;
+function marcas(ses = st.sesion, p = st.prod) {
+  const k = clave(ses, p);
+  if (!Array.isArray(st.hechas[k])) st.hechas[k] = Array(PLAN.length).fill(false);
+  return st.hechas[k];
+}
+const cuenta = (ses, p) => (st.hechas[clave(ses, p)] || []).filter(Boolean).length;
+
+function marco(dist) {
+  const f = OCUPA[dist] || 0.45, W = 96, H = 128, pad = 6;
+  const iw = W - pad * 2, ih = H - pad * 2;
+  const pw = iw * Math.sqrt(f) * 0.62, ph = ih * Math.sqrt(f) * 0.95;
+  const x = (W - pw) / 2, y = (H - ph) / 2;
+  const grid = [1, 2].map(i => `<line x1="${pad + iw * i / 3}" y1="${pad}" x2="${pad + iw * i / 3}" y2="${pad + ih}"/><line x1="${pad}" y1="${pad + ih * i / 3}" x2="${pad + iw}" y2="${pad + ih * i / 3}"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="El producto ocupa cerca del ${Math.round(f * 100)} % de la pantalla">
+    <rect x="${pad}" y="${pad}" width="${iw}" height="${ih}" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+    <g stroke="var(--line)" stroke-width="1">${grid}</g>
+    <rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="${pw * 0.18}" fill="var(--accent)" opacity="0.85"/>
+    <text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="var(--muted)">${Math.round(f * 100)} %</text>
+  </svg>`;
+}
+
+function pintarSesiones() {
+  $("sesiones").innerHTML = SESIONES_BASE.map(x => {
+    const n = x.id === "D1" ? (st.desc.D1 || 0) : st.productos.reduce((a, _, i) => a + cuenta(x.id, i), 0);
+    const meta = x.id === "D1" ? META_DESC : PLAN.length * st.productos.length;
+    return `<button class="chip" type="button" data-ses="${x.id}" aria-pressed="${x.id === st.sesion}">${x.id}<span class="n">${n}/${meta}</span></button>`;
+  }).join("");
+  const s = st.sesiones[st.sesion];
+  $("sesion-meta").innerHTML =
+    `<dt>Uso</dt><dd>${esc(USO_TXT[s.uso] || s.uso)}</dd><dt>Lugar</dt><dd>${esc(s.lugar)}</dd><dt>Luz</dt><dd>${esc(s.luz)}</dd>` +
+    (esDesc() ? "" : `<dt>Fondo A</dt><dd>${esc(s.fondo_A)} <span class="note">(tomas 1–10)</span></dd><dt>Fondo B</dt><dd>${esc(s.fondo_B)} <span class="note">(tomas 11–20)</span></dd>`) +
+    (NOTA_SESION[st.sesion] ? `<dt></dt><dd class="note">${esc(NOTA_SESION[st.sesion])}</dd>` : "");
+}
+
+function pintarProductos() {
+  $("sec-productos").hidden = esDesc();
+  $("sec-lista").hidden = esDesc();
+  $("productos").innerHTML = st.productos.map((p, i) =>
+    `<button class="chip" type="button" data-prod="${i}" aria-pressed="${i === st.prod}">${esc(p)}<span class="n">${cuenta(st.sesion, i)}/20</span></button>`).join("");
+  $("carpeta").textContent = esDesc() ? `fotos_crudas/D1/desconocido/` : `fotos_crudas/${st.sesion}/${corto(st.productos[st.prod])}/`;
+}
+
+function pintarToma() {
+  const z = $("zona-toma");
+  if (esDesc()) {
+    const n = st.desc.D1 || 0;
+    z.innerHTML = `<div class="shot"><div class="shot-head"><span class="label">Desconocidos</span></div>
+      <div class="shot-num">${n}<small> / ${META_DESC} sugeridas</small></div>
+      <p class="note">Mitad para definir el umbral de confianza y mitad para medir la tasa de rechazo. Varía ángulos, distancias y fondos igual que con tus productos. Carpeta: <span class="mono">fotos_crudas/D1/desconocido/</span></p></div>`;
+    $("tomada").disabled = false; $("deshacer").disabled = n === 0;
+    $("tomada").textContent = "Ya la tomé (+1)";
+    return;
+  }
+  const m = marcas();
+  const i = m.indexOf(false);
+  $("deshacer").disabled = !m.some(Boolean);
+  $("tomada").textContent = "Ya la tomé";
+  if (i === -1) {
+    const sig = st.productos.findIndex((_, k) => cuenta(st.sesion, k) < PLAN.length);
+    z.innerHTML = `<div class="complete"><h2>${esc(st.productos[st.prod])}: 20 de 20 en ${st.sesion}</h2>
+      <p class="note">Antes de seguir, revisa en la galería que haya exactamente 20 fotos de este producto en esta sesión.</p>
+      ${sig >= 0 ? `<button class="btn primary" type="button" data-prod="${sig}">Seguir con ${esc(st.productos[sig])}</button>` : `<p>Terminaste todos los productos de ${st.sesion}.</p>`}</div>`;
+    $("tomada").disabled = true;
+    return;
+  }
+  $("tomada").disabled = false;
+  const t = PLAN[i], s = st.sesiones[st.sesion];
+  const cambio = i === 10 ? `<div class="banner"><b>Cambia de fondo.</b> Desde aquí usa el fondo B: ${esc(s.fondo_B)}.</div>` : "";
+  const inicio = i === 0 ? `<div class="banner"><b>Fondo A:</b> ${esc(s.fondo_A)}. Deja el producto en la superficie.</div>` : "";
+  z.innerHTML = `${inicio}${cambio}<div class="shot">
+    <div class="shot-head"><div class="shot-num">${t.toma}<small> de 20</small></div><span class="label">Fondo ${t.bloque} · ${esc(t.bloque === "A" ? s.fondo_A : s.fondo_B)}</span></div>
+    <div class="shot-body"><div class="frame">${marco(t.distancia)}</div>
+      <div class="shot-text"><div class="instr">${esc(t.instr)}</div>
+        <div class="tags">${[t.angulo, t.distancia, t.posicion, t.luz].filter(Boolean).map(x => `<span class="tag">${esc(ETQ[x] || x)}</span>`).join("")}</div>
+      </div></div></div>`;
+}
+
+function pintarLista() {
+  if (esDesc()) return;
+  const m = marcas(), actual = m.indexOf(false);
+  $("lista").innerHTML = PLAN.map((t, i) => {
+    const blk = i === 0 ? `<li class="blk">Fondo A · sobre superficie</li>` : i === 10 ? `<li class="blk">Fondo B · en la mano u otro fondo</li>` : "";
+    return blk + `<li class="${m[i] ? "hecha" : ""} ${i === actual ? "actual" : ""}"><button type="button" data-toma="${i}" aria-pressed="${m[i]}">
+      <span class="box" aria-hidden="true">${m[i] ? "✓" : ""}</span><span class="num">${t.toma}</span><span class="txt">${esc(t.instr)}</span></button></li>`;
+  }).join("");
+}
+
+function pintarAvance() {
+  const ses = SESIONES_BASE.filter(x => x.id !== "D1").map(x => x.id);
+  $("avance").innerHTML = `<tr><th>Producto</th>${ses.map(s => `<th>${s}</th>`).join("")}</tr>` +
+    st.productos.map((p, i) => `<tr><td>${esc(p)}</td>${ses.map(s => { const n = cuenta(s, i); return `<td class="${n === 20 ? "ok" : ""}">${n}</td>`; }).join("")}</tr>`).join("") +
+    `<tr><td>Desconocidos (D1)</td><td colspan="${ses.length}">${st.desc.D1 || 0} / ${META_DESC}</td></tr>`;
+}
+
+function pintarAjustes() {
+  $("checks").innerHTML = AJUSTES.map((a, i) =>
+    `<li><label><input type="checkbox" id="aj-${i}" data-aj="${i}" ${st.checks[i] ? "checked" : ""}><span>${esc(a)}</span></label></li>`).join("");
+}
+
+function pintarCampos() {
+  $("f-productos").innerHTML = st.productos.map((p, i) =>
+    `<label for="p-${i}">Producto ${i + 1}<input id="p-${i}" data-pnombre="${i}" value="${esc(p)}" autocomplete="off"></label>`).join("");
+  const s = st.sesiones[st.sesion];
+  $("f-sesion").innerHTML = ["lugar", "luz", "fondo_A", "fondo_B"].map(c =>
+    `<label for="s-${c}">${c.replace("_", " ")} (${st.sesion})<input id="s-${c}" data-scampo="${c}" value="${esc(s[c])}" autocomplete="off"></label>`).join("");
+  pintarCsv();
+}
+
+function pintarCsv() {
+  $("csv").value = "sesion,uso,lugar,luz,fondo_A,fondo_B\n" + SESIONES_BASE.map(b => {
+    const s = st.sesiones[b.id];
+    return [b.id, b.uso, corto(s.lugar), corto(s.luz), corto(s.fondo_A), corto(s.fondo_B)].join(",");
+  }).join("\n") + "\n";
+}
+
+function pintar() { pintarSesiones(); pintarProductos(); pintarToma(); pintarLista(); pintarAvance(); }
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  if (b.dataset.ses) { st.sesion = b.dataset.ses; guardar(); pintar(); pintarCampos(); }
+  else if (b.dataset.prod !== undefined) { st.prod = +b.dataset.prod; guardar(); pintar(); window.scrollTo({top: 0}); }
+  else if (b.dataset.toma !== undefined) { const m = marcas(); m[+b.dataset.toma] = !m[+b.dataset.toma]; guardar(); pintar(); }
+});
+$("tomada").addEventListener("click", () => {
+  pedirPantallaActiva();
+  if (esDesc()) { st.desc.D1 = (st.desc.D1 || 0) + 1; }
+  else { const m = marcas(), i = m.indexOf(false); if (i >= 0) m[i] = true; }
+  guardar(); pintar();
+});
+$("deshacer").addEventListener("click", () => {
+  if (esDesc()) { st.desc.D1 = Math.max(0, (st.desc.D1 || 0) - 1); }
+  else { const m = marcas(), i = m.lastIndexOf(true); if (i >= 0) m[i] = false; }
+  guardar(); pintar();
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset.aj !== undefined) { st.checks[t.dataset.aj] = t.checked; guardar(); }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.pnombre !== undefined) { st.productos[+t.dataset.pnombre] = t.value.trim() || `Producto ${+t.dataset.pnombre + 1}`; guardar(); pintar(); }
+  if (t.dataset.scampo) { st.sesiones[st.sesion][t.dataset.scampo] = t.value; guardar(); pintarSesiones(); pintarToma(); pintarCsv(); }
+});
+$("copiar").addEventListener("click", () => {
+  const ok = () => { $("copiado").textContent = "Copiado"; };
+  const alt = () => { $("csv").select(); $("copiado").textContent = "Texto seleccionado: cópialo a mano"; };
+  try { navigator.clipboard.writeText($("csv").value).then(ok, alt); } catch (e) { alt(); }
+});
+let wake = null;
+async function pedirPantallaActiva() {
+  if (wake || !("wakeLock" in navigator)) return;
+  try { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } catch (e) {}
+}
+
+pintar(); pintarAjustes(); pintarCampos();
+</script>

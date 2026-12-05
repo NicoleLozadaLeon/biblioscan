@@ -1,0 +1,6 @@
+sesion,uso,lugar,luz,fondo_A,fondo_B
+S1,trainval,biblioteca,artificial,mesa_rojiza_y_cortina,mesa_rojiza_y_cortina
+S2,trainval,biblioteca,natural,pilas_de_libros_y_estantes,pilas_de_libros_y_estantes
+S3,trainval,biblioteca,calida,mesa_veteada_y_pared_crema,mesa_veteada_y_pared_crema
+S4,test,otro_lugar,calida_interior,silla_tejida,silla_tejida
+D1,desconocidos,varios,variada,variado,variado

@@ -1,0 +1,21 @@
+toma,bloque,angulo,distancia,posicion,luz_extra,instruccion
+01,A,frente,cerca,de_pie,,Frente; el producto llena casi toda la pantalla
+02,A,frente,media,de_pie,,Frente; el producto ocupa la mitad de la pantalla
+03,A,frente,lejos,de_pie,,Frente; el producto ocupa un cuarto de la pantalla
+04,A,tres_cuartos_izq,media,de_pie,,Girado 45 grados mostrando el lado izquierdo
+05,A,tres_cuartos_der,media,de_pie,,Girado 45 grados mostrando el lado derecho
+06,A,lateral,media,de_pie,,De costado (90 grados)
+07,A,posterior,media,de_pie,,Parte de atras del producto
+08,A,desde_arriba,media,de_pie,,Camara un poco por encima mirando hacia abajo
+09,A,desde_abajo,cerca,de_pie,,Camara un poco por debajo mirando hacia arriba
+10,A,frente,media,acostado,,Producto acostado sobre la superficie
+11,B,frente,cerca,en_mano,,En la mano; frente y de cerca
+12,B,tres_cuartos_izq,cerca,en_mano,,En la mano; girado mostrando el lado izquierdo
+13,B,tres_cuartos_der,lejos,en_mano,,En la mano con el brazo estirado; lado derecho
+14,B,lateral,cerca,en_mano,,En la mano; de costado
+15,B,posterior,lejos,en_mano,,En la mano; parte de atras y lejos
+16,B,frente,media,inclinado,,Producto inclinado unos 30 grados
+17,B,desde_arriba,lejos,acostado,,Acostado; foto desde arriba y lejos
+18,B,frente,media,oclusion,,Los dedos tapan cerca de un cuarto del producto
+19,B,tres_cuartos_der,cerca,oclusion,,Otro objeto tapa parte del producto
+20,B,frente,media,en_mano,sombra_o_contraluz,En la mano; con sombra encima o la luz detras
