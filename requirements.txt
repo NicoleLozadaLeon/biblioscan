@@ -1,0 +1,6 @@
+# Probar la aplicación y evaluar en una PC
+numpy
+onnxruntime
+pillow
+# Organizar fotos nuevas del iPhone
+pillow-heif

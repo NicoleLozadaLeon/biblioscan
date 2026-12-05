@@ -1,0 +1,6 @@
+datos/
+__pycache__/
+*.pyc
+build/
+paquete.zip
+.venv/

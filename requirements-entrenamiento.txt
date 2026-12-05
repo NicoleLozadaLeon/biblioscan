@@ -1,0 +1,13 @@
+# El entrenamiento se hace en Google Colab (GPU T4), que ya trae estas librerías salvo las tres últimas
+tensorflow
+keras
+torch
+transformers
+numpy
+pandas
+matplotlib
+scikit-learn
+pillow
+tf2onnx
+onnx
+onnxruntime
