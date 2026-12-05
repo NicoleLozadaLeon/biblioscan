@@ -24,7 +24,7 @@ Tiempo de respuesta desde el teléfono: 0,55 s en promedio (una medición por ob
 |---|---|
 | `despliegue/` | Aplicación (página, función Lambda, modelo ONNX, base de fichas) y scripts de AWS |
 | `entrenamiento/` | Notebook de entrenamiento, su versión ejecutada y la evaluación final con umbral 0,95 |
-| `documentos/` | Informe de investigación, informe ejecutivo y presentación |
+| `documentos/` | Informe de investigación y presentación (PowerPoint y PDF) |
 | `modelos/` | Pesos de Keras del modelo elegido |
 | `resultados/` | Curvas, matrices, comparación y errores |
 | `herramientas/` | Captura y organización de fotos |
@@ -77,4 +77,3 @@ El script crea un bucket S3, un rol, una función Lambda y una URL pública HTTP
 - Las portadas y los textos de contraportada pertenecen a sus autores y editoriales; se usan solo con fines académicos.
 - Modelos preentrenados: EfficientNetB0 y MobileNetV3 (Keras Applications), DINOv2 (Meta AI). Revisar sus licencias antes de un uso comercial.
 - Los códigos de inventario, y los plazos y normas de los útiles, son propuestos para el prototipo.
-- Parte del código se desarrolló con ayuda de un asistente de inteligencia artificial (Claude).
