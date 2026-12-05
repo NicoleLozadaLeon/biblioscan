@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiblioScan</title>
+<style>
+:root{--bg:#f6efe2;--card:#fffaf0;--ink:#2b2118;--muted:#6f6052;--line:#e0d3bd;--wood:#4a2c1d;--cream:#fbf1dc;--accent:#a8432a;--on:#fff;--gold:#e3a93b;--warn:#fbe3bd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--card:#231a13;--ink:#f2e8d8;--muted:#b7a794;--line:#3d3024;--wood:#2f1c12;--accent:#d96a4c;--on:#1b0f0a;--warn:#46321a;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;text-wrap:balance}p{margin:0}
+header{background:var(--wood);color:var(--cream);padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 0}
+.dentro{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.marca{font-weight:700;color:var(--gold)}
+h1{font-size:2.1rem;line-height:1.08}
+.estante{display:flex;align-items:flex-end;gap:4px;height:62px;margin-top:6px;border-bottom:9px solid var(--gold);overflow:hidden}
+.estante i{flex:1;border-radius:3px 3px 0 0;background:var(--c);height:var(--h);box-shadow:inset 0 8px 0 #ffffff26,inset 0 -8px 0 #0000002e}
+main{max-width:520px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.vista{width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:14px;display:block}
+#captura{display:flex;flex-direction:column;gap:10px}
+button,.btn{font:600 1.05rem system-ui,sans-serif;padding:15px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:center;width:100%}
+.principal{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible,.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem}
+#guia{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#guia h2{font-size:1.15rem}
+ol{margin:0;padding-left:20px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h2{font-size:1.4rem;line-height:1.2}
+.card.no{background:var(--warn);border-top-color:var(--gold)}
+.barra{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.barra b{display:block;height:100%;background:var(--accent)}
+dl{margin:0}dt{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}dd{margin:0;overflow-wrap:anywhere}ul{margin:0;padding-left:18px}
+.nota{color:var(--muted);font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="dentro">
+    <p class="marca">BiblioScan</p>
+    <h1>Escanea. Descubre. Llévalo prestado.</h1>
+    <p>Apunta a un objeto de la biblioteca y conoce su ficha, plazo de préstamo y normas de uso en segundos.</p>
+    <div class="estante" aria-hidden="true"><i style="--c:#a8432a;--h:80%"></i><i style="--c:#e3a93b;--h:96%"></i><i style="--c:#2f6b5a;--h:70%"></i><i style="--c:#f0dfc0;--h:88%"></i><i style="--c:#6b3f6e;--h:100%"></i><i style="--c:#d9762b;--h:66%"></i><i style="--c:#35567d;--h:90%"></i><i style="--c:#c75b5b;--h:76%"></i><i style="--c:#a8432a;--h:94%"></i><i style="--c:#e3a93b;--h:72%"></i><i style="--c:#2f6b5a;--h:98%"></i><i style="--c:#f0dfc0;--h:82%"></i><i style="--c:#6b3f6e;--h:64%"></i><i style="--c:#d9762b;--h:92%"></i><i style="--c:#35567d;--h:78%"></i><i style="--c:#c75b5b;--h:86%"></i></div>
+  </div>
+</header>
+<main>
+  <section id="captura">
+    <video id="video" class="vista" playsinline muted autoplay hidden></video>
+    <button id="abrir" class="principal" type="button">Escanear un objeto</button>
+    <button id="tomar" class="principal" type="button" hidden>Tomar foto</button>
+    <label class="btn">Subir imagen
+      <input id="archivo" type="file" accept="image/*" hidden>
+    </label>
+    <input id="respaldo" type="file" accept="image/*" capture="environment" hidden>
+    <div id="guia">
+      <h2>¿Qué puedes escanear?</h2>
+      <ul class="chips"><li>Destierro</li><li>Corazón de príncipe</li><li>Calculadora científica</li><li>Perforadora</li><li>Engrampadora</li></ul>
+      <ol><li>Pon un solo objeto frente a la cámara.</li><li>Busca buena luz y acércate.</li><li>Toma la foto y lee su ficha.</li></ol>
+    </div>
+  </section>
+  <p id="estado" role="status"></p>
+  <img id="foto" class="vista" alt="Foto tomada" hidden>
+  <section id="resultado" class="card" hidden aria-live="polite"></section>
+  <button id="otro" class="principal" type="button" hidden>Escanear otro producto</button>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ETIQUETAS = {autor:"Autor", isbn:"ISBN", paginas:"Páginas", modelo:"Modelo", resumen:"Resumen", fuente_resumen:"Fuente del resumen",
+  codigo_inventario:"Código de inventario", plazo_prestamo:"Plazo de préstamo", normas_uso:"Normas de uso"};
+let flujo = null, turno = 0, sinCamara = false;
+
+fetch("salud").catch(() => {});   // despierta el servidor antes de la primera foto
+
+async function abrirCamara() {
+  try {
+    flujo = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}, width:{ideal:1920}, height:{ideal:1440}}, audio:false});
+    $("video").srcObject = flujo;
+    $("video").hidden = $("tomar").hidden = false;
+    $("abrir").hidden = true;
+    $("estado").textContent = "";
+  } catch (e) {
+    sinCamara = true;   // el siguiente toque abre la cámara propia del teléfono
+    $("estado").textContent = "No se pudo abrir la cámara aquí. Toca otra vez «Escanear un objeto».";
+  }
+}
+function cerrarCamara() {
+  if (flujo) flujo.getTracks().forEach(t => t.stop());
+  flujo = null;
+  $("video").hidden = $("tomar").hidden = true;
+  $("abrir").hidden = false;
+}
+
+// Reduce la foto a 512 px de lado mayor, igual que en el entrenamiento
+function reducir(origen, w, h) {
+  const k = Math.min(1, 512 / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(origen, 0, 0, c.width, c.height);
+  return new Promise((ok, mal) => c.toBlob(b => b ? ok(b) : mal(new Error("sin imagen")), "image/jpeg", 0.92));
+}
+
+async function enviar(blob) {
+  const mio = ++turno, t0 = performance.now();
+  cerrarCamara();
+  $("captura").hidden = true;
+  $("foto").src = URL.createObjectURL(blob); $("foto").hidden = false;
+  $("estado").textContent = "Reconociendo…";
+  $("otro").hidden = false;
+  try {
+    const r = await fetch("predecir", {method:"POST", headers:{"content-type":"image/jpeg"}, body:blob});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (mio !== turno) return;
+    mostrar(d, performance.now() - t0);
+    $("estado").textContent = "";
+  } catch (e) {
+    if (mio === turno) $("estado").textContent = "No se pudo contactar al servidor. Revisa tu conexión e inténtalo de nuevo.";
+  }
+}
+
+function nodo(tipo, texto, clase) {
+  const n = document.createElement(tipo);
+  if (texto !== undefined) n.textContent = texto;
+  if (clase) n.className = clase;
+  return n;
+}
+function mostrar(d, ms) {
+  const z = $("resultado");
+  z.replaceChildren();
+  z.className = d.reconocido ? "card" : "card no";
+  z.append(nodo("h2", d.reconocido ? d.ficha.nombre : "Producto no reconocido"));
+  z.append(nodo("p", "Confianza: " + (d.confianza * 100).toFixed(1) + " % (mínimo " + (d.umbral * 100).toFixed(0) + " %)"));
+  const barra = nodo("div", undefined, "barra"), relleno = nodo("b");
+  relleno.style.width = (d.confianza * 100).toFixed(1) + "%";
+  barra.append(relleno); z.append(barra);
+  if (d.reconocido) {
+    const dl = nodo("dl");
+    for (const [k, v] of Object.entries(d.ficha)) {
+      if (k === "nombre") continue;
+      dl.append(nodo("dt", ETIQUETAS[k] || k));
+      const dd = nodo("dd");
+      if (Array.isArray(v)) { const ul = nodo("ul"); v.forEach(x => ul.append(nodo("li", x))); dd.append(ul); }
+      else dd.textContent = v;
+      dl.append(dd);
+    }
+    z.append(dl);
+  } else {
+    z.append(nodo("p", "Acércate, mejora la luz y toma otra foto."));
+  }
+  z.append(nodo("p", "Tiempo de respuesta: " + (ms / 1000).toFixed(2) + " s", "nota"));
+  z.hidden = false;
+}
+
+$("abrir").addEventListener("click", () => sinCamara ? $("respaldo").click() : abrirCamara());
+$("tomar").addEventListener("click", async () => {
+  const v = $("video");
+  if (!v.videoWidth) return;
+  enviar(await reducir(v, v.videoWidth, v.videoHeight));
+});
+function usarArchivo(ev) {
+  const f = ev.target.files[0];
+  ev.target.value = "";
+  if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = async () => { const b = await reducir(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); enviar(b); };
+  img.onerror = () => { $("estado").textContent = "Ese archivo no es una imagen que se pueda leer."; };
+  img.src = url;
+}
+$("archivo").addEventListener("change", usarArchivo);
+$("respaldo").addEventListener("change", usarArchivo);
+$("otro").addEventListener("click", () => {
+  turno++;
+  $("foto").hidden = $("resultado").hidden = $("otro").hidden = true;
+  $("estado").textContent = "";
+  $("captura").hidden = false;
+  if (!sinCamara) abrirCamara();
+});
+</script>
+</body>
+</html>

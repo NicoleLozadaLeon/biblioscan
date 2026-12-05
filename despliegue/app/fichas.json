@@ -1,0 +1,44 @@
+{
+  "libro_1": {
+    "nombre": "Destierro (Mundo Inmortal I)",
+    "autor": "Made Aguirre B.",
+    "isbn": "9789917038955",
+    "paginas": 449,
+    "resumen": "En el 2139, la Tierra es un mundo que debe alimentarse de otros planetas como parásito, robando flora, fauna y recursos esenciales de cada nuevo ecosistema descubierto mediante la teletransportación. Ira Ragnick, luego de perder a sus padres cuando era una niña, pasó toda su vida siendo entrenada para convertirse en Guardiana Estelar, centrada en proteger inocentes y defender las creencias que le fueron inculcadas. Sin embargo, el destino le tiene reservada una prueba más grande de lo que jamás podría imaginar: una invasión alienígena que amenaza con sumir a la Tierra en un caos sin precedentes, desenmascarando la hipocresía de los gobiernos y las mentiras e injusticias que han guiado hasta ahora su existencia.",
+    "fuente_resumen": "Texto de contraportada",
+    "codigo_inventario": "BIB-LIB-001",
+    "plazo_prestamo": "2 semanas",
+    "normas_uso": ["No subrayar ni doblar las páginas.", "Mantener lejos de líquidos y comida.", "Devolver en la fecha indicada o renovar antes de que venza."]
+  },
+  "libro_2": {
+    "nombre": "Corazón de príncipe (Parte III de «Síndrome de Princesa»)",
+    "autor": "Graciela D. Ortuño L.",
+    "isbn": "978-99974-0-783-2",
+    "paginas": 448,
+    "resumen": "Lucas Toussaint reaparece dispuesto a descubrir la verdad sobre la muerte de su padre y denunciar a los La Fuente ante el Consejo Superior de Ancianos por el delito de asesinato. Marie-Anne La Fuente, madre de Felipe, defenderá incansablemente la posición de su familia y afirmará que Lucas es el líder del grupo rebelde y que él solo busca dañar a los La Fuente con una mentira. ¿Quién dice la verdad?",
+    "fuente_resumen": "Texto de contraportada",
+    "codigo_inventario": "BIB-LIB-002",
+    "plazo_prestamo": "2 semanas",
+    "normas_uso": ["No subrayar ni doblar las páginas.", "Mantener lejos de líquidos y comida.", "Devolver en la fecha indicada o renovar antes de que venza."]
+  },
+  "calculadora": {
+    "nombre": "Calculadora científica Casio",
+    "modelo": "fx-570ES PLUS (primera edición)",
+    "codigo_inventario": "BIB-EQP-001",
+    "plazo_prestamo": "3 días",
+    "normas_uso": ["Colocar la tapa al terminar de usarla.", "No mojarla ni dejarla al sol.", "Entregarla completa, con tapa y en funcionamiento."]
+  },
+  "perforadora": {
+    "nombre": "Perforadora ISOFIT",
+    "modelo": "PP15",
+    "codigo_inventario": "BIB-EQP-002",
+    "plazo_prestamo": "El mismo día, para uso dentro de la biblioteca",
+    "normas_uso": ["No exceder la cantidad de hojas que permite.", "Perforar solo papel o cartulina delgada.", "Vaciar los restos de papel en un basurero antes de devolverla."]
+  },
+  "engrampadora": {
+    "nombre": "Engrampadora Madison",
+    "codigo_inventario": "BIB-EQP-003",
+    "plazo_prestamo": "El mismo día, para uso dentro de la biblioteca",
+    "normas_uso": ["Usar solo grampas del tamaño correcto.", "No forzarla con demasiadas hojas.", "No acercar los dedos a la zona de grapado."]
+  }
+}
